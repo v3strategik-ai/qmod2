@@ -117,6 +117,9 @@ class ModQCRMTester:
             "session_id": "test_session"
         }
         self.run_test("AI Chat (No Auth)", "POST", "ai/chat", 401, chat_data)
+        
+        # Test AI chat history (should fail without auth)
+        self.run_test("AI Chat History (No Auth)", "GET", "ai/chat/history/test_session", 401)
 
     def test_admin_endpoints(self):
         """Test admin endpoints"""
